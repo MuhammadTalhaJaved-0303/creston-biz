@@ -162,21 +162,9 @@ export const industries: ReadonlyArray<Industry> = [
   { icon: "GraduationCap", name: "Training and education networks", need: "Scalable administrative and support teams across multiple sites.", priority: "Selective" },
 ];
 
-export const founder = {
-  name: "Syed Hasan Ghazanfar",
-  role: "Founder and Chief Executive Officer",
-  photo: { portrait: "/images/founder-portrait-updated.jpg", wide: "/images/founder-wide.jpg" },
-  education: ["MBA, Strategic Management", "BBA, HR and Marketing"],
-  bio: [
-    "Hasan is a senior administration, operations and government-liaison leader with a career spanning manufacturing, corporate and internationally donor-funded environments. He has run multi-site offices, managed fleets and facilities, and controlled administration and logistics budgets for programmes funded by FCDO, the World Bank and USAID.",
-    "His career spans senior roles at Chawla Group of Industries, the International Water Management Institute, Adam Smith International and Ferozsons Laboratories, directing HR, administration, procurement, fleet and facilities functions for large workforces. He founded Creston Biz to bring that operational discipline to Pakistani organisations as a managed service.",
-  ],
-  experience: {
-    label: "Has worked directly with",
-    donors: ["FCDO", "DFID", "World Bank", "USAID"],
-    government: ["FBR", "Pakistan Customs", "LESCO", "LDA", "Labour Department"],
-    organisations: ["Chawla Group of Industries", "International Water Management Institute", "Adam Smith International", "Ferozsons Laboratories"],
-  },
+export const leadership = {
+  label: "Leadership",
+  heading: "The directors behind Creston Biz.",
   teamNote: "The delivery team grows with each engagement. New team members are introduced here as they join.",
 } as const;
 
@@ -189,7 +177,7 @@ export type FoundingMember = {
   readonly bio: string;
 };
 
-/** The two founding members shown alongside the founder, in the order supplied. */
+/** The directors shown in the leadership section, in the order supplied. */
 export const foundingMembers: ReadonlyArray<FoundingMember> = [
   {
     id: "ali-nauman-gilani",

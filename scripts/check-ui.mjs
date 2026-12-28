@@ -6,7 +6,28 @@ const base = process.env.UI_BASE_URL ?? "http://localhost:3210";
 const browser = await chromium.launch();
 const serviceNames = ["Facilities Management", "Office Operations & Administration", "Events Management"];
 
+const directorNames = ["Syed Ali Nauman Gilani", "Zarmina Sanam"];
+const withdrawnImages = ["founder-original", "founder-portrait", "founder-portrait-updated", "founder-wide"];
+
+/** Only the directors are shown, and the withdrawn founder photos are no longer served. */
+async function checkLeadership() {
+  const html = await (await fetch(base)).text();
+  assert.doesNotMatch(html, /founder-(?:original|portrait|wide)|Chief Executive Officer/, "Founder profile is still in the page source");
+  assert.doesNotMatch(html, /href="(?:(?:mailto|tel):)?(?:undefined)?"/, "Empty contact link");
+  for (const name of withdrawnImages) {
+    const { status } = await fetch(new URL(`/images/${name}.jpg`, base));
+    assert.equal(status, 404, `${name}.jpg is still served`);
+  }
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.goto(base, { waitUntil: "networkidle" });
+  assert.deepEqual(await page.locator("#leadership article h3").allTextContents(), directorNames);
+  assert.equal(await page.locator("#leadership img").count(), directorNames.length);
+  await page.close();
+  console.log("PASS: leadership lists the two directors only");
+}
+
 try {
+  await checkLeadership();
   for (const width of [320, 390, 768, 1024, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const errors = [];

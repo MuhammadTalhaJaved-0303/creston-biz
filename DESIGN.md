@@ -57,7 +57,7 @@ Tile images live in `public/images/tiles/`:
 open-plan.jpg (1400x788 landscape), cleaning.jpg (1400x738),
 facade.jpg (788x1400 portrait),
 atrium.jpg (738x1400 portrait), events-management.png (1536x1024 landscape).
-Founder: `/images/founder-portrait-updated.jpg` (640x640).
+Directors: `/images/founders/*.jpg` (720x900).
 Active tile video loops (7s, muted): `/video/tile-open-plan.mp4` and `/video/tile-facade.mp4`
 (paused under reduced motion, only on `lg` and above). Events uses the new still image
 without a hover video. Image provenance and the generation prompt are in `docs/image-assets.md`.
@@ -141,18 +141,13 @@ Files: `Industries.tsx`, `IndustryCard.tsx`, `icons.ts` (name to component map).
 ### 8.4 Leadership. `id="leadership"`, export `Leadership`, folder `sections/leadership/`
 Ground: `bg-navy` band, white text, with the footer-style mesh (`bg-[radial-gradient(...)]` in
 blue/cyan at low alpha) and a subtle `bg-dots` in white at 6%.
-`SectionHeader tone="dark" label="Leadership" title="Led by someone who has run the function, not just sold it."`
-Layout 5/7 on lg, stacked below lg: left, the supplied 640x640 portrait
-(`founder.photo.portrait`) in the shared `LeadershipPortrait` frame. All three leadership
-photos use a 4:5 frame, up to 320x400 CSS pixels, with `object-contain` so the full photo stays
-visible. Portraits use image quality 95 and responsive sources for high-density screens.
-The caption sits below the photo: name (`text-h4`), role (`text-small text-cyan`), and the
-two education lines (`text-caption text-white/60`). Founding-member cards stack their
-photos above the biography so adjacent text cannot stretch the photo frame.
-Right: two bio paragraphs (`text-body text-white/75`), then "Has worked directly with" as three
-rows of chips (donors, government, organisations) with a small `text-caption uppercase tracking`
-row label in `text-white/45`; then `founder.teamNote` in `text-caption text-white/50` (not italic).
-Files: `Leadership.tsx`, `FounderCard.tsx`, `FoundingMembers.tsx`, `LeadershipPortrait.tsx`.
+`SectionHeader tone="dark" label={leadership.label} title={leadership.heading}`
+Then `<FoundingMembers>`: one card per director from `foundingMembers`, two columns on lg, stacked
+below lg. Each card has the photo above the text in the shared `LeadershipPortrait` frame: 4:5, up
+to 320x400 CSS pixels, `object-contain` so the full photo stays visible, image quality 95 with
+responsive sources. Below it: name (`text-h4`), role (`text-small text-cyan`), summary and bio.
+Close with `leadership.teamNote` in `text-caption text-white/70` (not italic).
+Files: `Leadership.tsx`, `FoundingMembers.tsx`, `LeadershipPortrait.tsx`.
 
 ### 8.5 Contact. `id="contact"`, export `Contact`, folder `sections/contact/` + `src/app/actions/inquiry.ts` + `src/lib/inquiry-schema.ts`
 Ground: page `bg` with `bg-mesh`.
@@ -191,5 +186,5 @@ Files: `Contact.tsx`, `ContactDetails.tsx`, `InquiryForm.tsx` (client), `FormFie
 - Lottie: `scripts/make-lottie.mjs` generates the brand-coloured icons in `src/lottie/`
   (six process steps, one success mark). `<LottieIcon>` plays them once when asked and again on
   hover, through `lottie-react`'s light SVG engine, client-only. Regenerate rather than hand-edit.
-- Leadership: `<FoundingMembers>` lists `foundingMembers` from `content.ts` under the founder.
+- Leadership: `<FoundingMembers>` lists the directors in `foundingMembers` from `content.ts`.
   Portraits live in `public/images/founders/` as 720x900 JPGs.

@@ -2,8 +2,7 @@
 
 ## Leadership
 
-- `public/images/founder-portrait-updated.jpg`: the user's supplied 640 × 640 portrait, copied without recompression or retouching.
-- Founding-member source photographs remain at 720 × 900. All leadership images use the same 4:5 frame with full-photo fitting and Next.js quality 95. Display width is capped at 320 CSS pixels to preserve sharpness on high-density screens.
+- Director source photographs in `public/images/founders/` remain at 720 × 900. All leadership images use the same 4:5 frame with full-photo fitting and Next.js quality 95. Display width is capped at 320 CSS pixels to preserve sharpness on high-density screens.
 
 ## Events management
 
