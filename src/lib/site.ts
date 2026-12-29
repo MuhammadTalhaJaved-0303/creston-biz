@@ -23,12 +23,15 @@ export const contact = {
   city: "Lahore",
 } as const;
 
+/** Set to true to show the leadership section and its menu links again. */
+export const showLeadership: boolean = false;
+
 export const nav = [
   { label: "Services", href: "#services" },
   { label: "How we work", href: "#stack" },
   { label: "Process", href: "#process" },
   { label: "Industries", href: "#industries" },
-  { label: "Leadership", href: "#leadership" },
+  ...(showLeadership ? [{ label: "Leadership", href: "#leadership" }] : []),
 ] as const;
 
 export const primaryCta = { label: "Book a consultation", href: "#contact" } as const;

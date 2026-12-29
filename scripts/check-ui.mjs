@@ -1,6 +1,7 @@
 /** Run against the local site: UI_BASE_URL=http://localhost:3210 node scripts/check-ui.mjs */
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { showLeadership } from "../src/lib/site.ts";
 
 const base = process.env.UI_BASE_URL ?? "http://localhost:3210";
 const browser = await chromium.launch();
@@ -9,7 +10,7 @@ const serviceNames = ["Facilities Management", "Office Operations & Administrati
 const directorNames = ["Syed Ali Nauman Gilani", "Zarmina Sanam"];
 const withdrawnImages = ["founder-original", "founder-portrait", "founder-portrait-updated", "founder-wide"];
 
-/** Only the directors are shown, and the withdrawn founder photos are no longer served. */
+/** Leadership follows its switch, lists only the directors, and leaves no dead menu links. */
 async function checkLeadership() {
   const html = await (await fetch(base)).text();
   assert.doesNotMatch(html, /founder-(?:original|portrait|wide)|Chief Executive Officer/, "Founder profile is still in the page source");
@@ -20,10 +21,16 @@ async function checkLeadership() {
   }
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.goto(base, { waitUntil: "networkidle" });
-  assert.deepEqual(await page.locator("#leadership article h3").allTextContents(), directorNames);
-  assert.equal(await page.locator("#leadership img").count(), directorNames.length);
+  const expected = showLeadership ? directorNames : [];
+  assert.deepEqual(await page.locator("#leadership article h3").allTextContents(), expected);
+  assert.equal(await page.locator("#leadership img").count(), expected.length);
+  assert.equal(await page.locator('a[href="#leadership"]').count() > 0, showLeadership);
+  const deadLinks = await page.locator('a[href^="#"]').evaluateAll((links) =>
+    links.map((link) => link.getAttribute("href")).filter((href) => !document.getElementById(href.slice(1))),
+  );
+  assert.deepEqual(deadLinks, [], "Menu links must point at a section on the page");
   await page.close();
-  console.log("PASS: leadership lists the two directors only");
+  console.log(`PASS: leadership is ${showLeadership ? "shown with the two directors" : "hidden"} and every menu link has a target`);
 }
 
 try {

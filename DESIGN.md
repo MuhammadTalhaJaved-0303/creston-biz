@@ -139,6 +139,7 @@ marks where new engagements start first."
 Files: `Industries.tsx`, `IndustryCard.tsx`, `icons.ts` (name to component map).
 
 ### 8.4 Leadership. `id="leadership"`, export `Leadership`, folder `sections/leadership/`
+Shown only when `showLeadership` in `src/lib/site.ts` is `true`; the same switch controls its menu links.
 Ground: `bg-navy` band, white text, with the footer-style mesh (`bg-[radial-gradient(...)]` in
 blue/cyan at low alpha) and a subtle `bg-dots` in white at 6%.
 `SectionHeader tone="dark" label={leadership.label} title={leadership.heading}`

@@ -7,6 +7,7 @@ import { Leadership } from "@/components/sections/leadership/Leadership";
 import { Process } from "@/components/sections/process/Process";
 import { Services } from "@/components/sections/services/Services";
 import { Stack } from "@/components/sections/stack/Stack";
+import { showLeadership } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -18,7 +19,7 @@ export default function HomePage() {
         <Stack />
         <Process />
         <Industries />
-        <Leadership />
+        {showLeadership ? <Leadership /> : null}
         <Contact />
       </main>
       <Footer />
